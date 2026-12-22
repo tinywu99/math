@@ -4,23 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>一年級數學互動練習</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     body {
-      font-family: "Bpmf Iansui", "BopomofoRuby", "Microsoft JhengHei", sans-serif;
+      font-family: "DFKai-SB", "BiauKai", "Microsoft JhengHei", sans-serif;
       background: #f4f7fb;
       margin: 0;
-      padding: 32px 16px;
+      padding: 36px 16px;
       color: #1f2937;
       text-align: center;
     }
     h1 {
-      font-size: 32px;
-      margin-bottom: 28px;
-      line-height: 1.8;
-      letter-spacing: 0.12em;
+      font-size: 34px;
+      font-weight: normal;
+      margin: 0 0 30px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
     }
     .list {
       max-width: 520px;
@@ -30,40 +30,72 @@
       gap: 18px;
     }
     .btn {
-      display: block;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
       background: #2563eb;
       color: #ffffff;
       text-decoration: none;
-      font-size: 24px;
+      font-size: 28px;
       font-weight: normal;
-      padding: 18px 22px;
+      padding: 18px 24px;
       border-radius: 14px;
-      line-height: 1.7;
-      letter-spacing: 0.1em;
       box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
     }
     .btn:active {
       transform: scale(0.98);
     }
-    ruby {
-      ruby-align: center;
-      ruby-position: inter-character;
+    .zy {
+      display: inline-flex;
+      align-items: center;
+      line-height: 1;
     }
-    rt {
+    .b {
+      position: relative;
+      writing-mode: vertical-rl;
+      text-orientation: upright;
       font-size: 0.34em;
       line-height: 1;
-      letter-spacing: 0;
+      margin-left: 2px;
+      letter-spacing: 0.04em;
+    }
+    .t {
+      position: absolute;
+      left: 100%;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.85em;
+      line-height: 1;
+    }
+    .t.dot {
+      left: 50%;
+      top: auto;
+      bottom: 100%;
+      transform: translateX(-50%);
+      margin-bottom: 1px;
     }
   </style>
 </head>
 <body>
   <h1>
-    <ruby>一<rt>ㄧ</rt></ruby><ruby>年<rt>ㄋㄧㄢˊ</rt></ruby><ruby>級<rt>ㄐㄧˊ</rt></ruby><ruby>數<rt>ㄕㄨˋ</rt></ruby><ruby>學<rt>ㄒㄩㄝˊ</rt></ruby><ruby>互<rt>ㄏㄨˋ</rt></ruby><ruby>動<rt>ㄉㄨㄥˋ</rt></ruby><ruby>練<rt>ㄌㄧㄢˋ</rt></ruby><ruby>習<rt>ㄒㄧˊ</rt></ruby>
+    <span class="zy">一<span class="b">ㄧ</span></span>
+    <span class="zy">年<span class="b">ㄋㄧㄢ<span class="t">ˊ</span></span></span>
+    <span class="zy">級<span class="b">ㄐㄧ<span class="t">ˊ</span></span></span>
+    <span class="zy">數<span class="b">ㄕㄨ<span class="t">ˋ</span></span></span>
+    <span class="zy">學<span class="b">ㄒㄩㄝ<span class="t">ˊ</span></span></span>
+    <span class="zy">互<span class="b">ㄏㄨ<span class="t">ˋ</span></span></span>
+    <span class="zy">動<span class="b">ㄉㄨㄥ<span class="t">ˋ</span></span></span>
+    <span class="zy">練<span class="b">ㄌㄧㄢ<span class="t">ˋ</span></span></span>
+    <span class="zy">習<span class="b">ㄒㄧ<span class="t">ˊ</span></span></span>
   </h1>
 
   <div class="list">
     <a class="btn" href="1a09.html">
-      <ruby>九<rt>ㄐㄧㄡˇ</rt></ruby><ruby>幾<rt>ㄐㄧˇ</rt></ruby><ruby>點<rt>ㄉㄧㄢˇ</rt></ruby><ruby>鐘<rt>ㄓㄨㄥ</rt></ruby>
+      <span class="zy">九<span class="b">ㄐㄧㄡ<span class="t">ˇ</span></span></span>
+      <span class="zy">幾<span class="b">ㄐㄧ<span class="t">ˇ</span></span></span>
+      <span class="zy">點<span class="b">ㄉㄧㄢ<span class="t">ˇ</span></span></span>
+      <span class="zy">鐘<span class="b">ㄓㄨㄥ</span></span>
     </a>
 
     <!-- 以後新增單元時，複製上面那一段 <a class="btn" ...> 貼在這裡，改檔名和標題即可 -->
