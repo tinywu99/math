@@ -4,42 +4,52 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>一上數學互動練習</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
     }
     body {
-      font-family: "Kosugi Maru", "GenSenRounded TW", "Microsoft JhengHei UI", "PingFang TC", sans-serif;
-      background: #fff9ee;
+      font-family: "GenSenRounded TW", "Microsoft JhengHei UI", "PingFang TC", sans-serif;
+      background:
+        radial-gradient(circle at 14% 18%, #ffe9a8 0, #ffe9a8 64px, transparent 65px),
+        radial-gradient(circle at 88% 82%, #d8f3ec 0, #d8f3ec 88px, transparent 89px),
+        #fff9ee;
       margin: 0;
       min-height: 100vh;
-      padding: 44px 18px 56px;
+      padding: 44px 16px 56px;
       color: #1f353d;
       display: flex;
-      flex-direction: column;
+      justify-content: center;
       align-items: center;
     }
     .board {
+      position: relative;
       width: 100%;
-      max-width: 680px;
+      max-width: 820px;
       background: #fffdf8;
       border: 4px solid #1f353d;
-      border-radius: 28px;
-      padding: 36px 24px 40px;
+      border-radius: 30px;
+      padding: 36px 28px 44px;
       box-shadow: 0 8px 0 #1f353d;
       text-align: center;
     }
+    .deco-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
     h1 {
-      font-size: clamp(32px, 5.6vw, 48px);
+      font-size: clamp(22px, 4.1vw, 40px);
       font-weight: 700;
       margin: 0 0 34px;
       display: flex;
       justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px 8px;
+      align-items: center;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+      gap: 0.14em;
     }
     .list {
       display: flex;
@@ -53,28 +63,33 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 6px;
+      gap: 0.12em;
       background: #ffd954;
       color: #1f353d;
       text-decoration: none;
-      font-size: clamp(30px, 5vw, 44px);
+      font-size: clamp(28px, 4.6vw, 42px);
       font-weight: 700;
       padding: 20px 26px;
       border: 4px solid #1f353d;
-      border-radius: 20px;
+      border-radius: 22px;
       box-shadow: 0 6px 0 #1f353d;
       transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
     }
     .btn:hover {
-      background: #ffe277;
+      background: #ffe37a;
     }
     .btn:active {
       transform: translateY(4px);
       box-shadow: 0 2px 0 #1f353d;
     }
+    .btn-icon {
+      display: inline-flex;
+      margin-right: 10px;
+      flex-shrink: 0;
+    }
     .play {
-      font-size: 0.62em;
-      margin-left: 10px;
+      font-size: 0.56em;
+      margin-left: 12px;
     }
     .zy {
       display: inline-flex;
@@ -85,35 +100,29 @@
       display: inline-flex;
       align-items: flex-end;
       line-height: 1;
-      margin-right: 4px;
-    }
-    .b-wrap {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      margin-left: 2px;
-      margin-right: 0.24em;
+      margin-right: 2px;
     }
     .b-col {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      margin-left: 2px;
+      margin-right: 0.24em;
+    }
+    .ph {
+      position: relative;
+      display: block;
       font-family: "Bpmf Zihi Sans", "Microsoft JhengHei", sans-serif;
       font-size: 0.34em;
       font-weight: 600;
-      line-height: 0.94;
-    }
-    .b-col span {
-      display: block;
+      line-height: 0.96;
     }
     .tone {
       position: absolute;
-      left: calc(100% + 1px);
-      top: 50%;
-      transform: translateY(-50%);
-      font-family: "Bpmf Zihi Sans", "Microsoft JhengHei", sans-serif;
-      font-size: 0.34em;
+      left: 100%;
+      bottom: 0.36em;
+      font-size: 0.95em;
       font-weight: 700;
       line-height: 1;
     }
@@ -121,24 +130,48 @@
 </head>
 <body>
   <main class="board">
+    <div class="deco-row" aria-hidden="true">
+      <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+        <path d="M18 3L22.2 12.2L32 13.4L24.8 20.1L26.7 30L18 25.1L9.3 30L11.2 20.1L4 13.4L13.8 12.2L18 3Z" fill="#ffd954" stroke="#1f353d" stroke-width="2.6" stroke-linejoin="round"/>
+      </svg>
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+        <path d="M7 29L27 9L32 14L12 34L5 35L7 29Z" fill="#ff9ebb" stroke="#1f353d" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M23 13L28 18" stroke="#1f353d" stroke-width="2.6"/>
+        <path d="M6 30L11 34" fill="#fff3d1" stroke="#1f353d" stroke-width="2.2" stroke-linejoin="round"/>
+      </svg>
+      <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+        <circle cx="18" cy="18" r="13" fill="#b8efe1" stroke="#1f353d" stroke-width="2.6"/>
+        <circle cx="13.5" cy="15.5" r="1.8" fill="#1f353d"/>
+        <circle cx="22.5" cy="15.5" r="1.8" fill="#1f353d"/>
+        <path d="M13 21.5C14.5 24 21.5 24 23 21.5" stroke="#1f353d" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+
     <h1>
-      <span class="zy">一<span class="b-wrap"><span class="b-col"><span>ㄧ</span></span></span></span>
-      <span class="zy">上<span class="b-wrap"><span class="b-col"><span>ㄕ</span><span>ㄤ</span></span><span class="tone">ˋ</span></span></span>
-      <span class="zy">數<span class="b-wrap"><span class="b-col"><span>ㄕ</span><span>ㄨ</span></span><span class="tone">ˋ</span></span></span>
-      <span class="zy">學<span class="b-wrap"><span class="b-col"><span>ㄒ</span><span>ㄩ</span><span>ㄝ</span></span><span class="tone">ˊ</span></span></span>
-      <span class="zy">互<span class="b-wrap"><span class="b-col"><span>ㄏ</span><span>ㄨ</span></span><span class="tone">ˋ</span></span></span>
-      <span class="zy">動<span class="b-wrap"><span class="b-col"><span>ㄉ</span><span>ㄨ</span><span>ㄥ</span></span><span class="tone">ˋ</span></span></span>
-      <span class="zy">練<span class="b-wrap"><span class="b-col"><span>ㄌ</span><span>ㄧ</span><span>ㄢ</span></span><span class="tone">ˋ</span></span></span>
-      <span class="zy">習<span class="b-wrap"><span class="b-col"><span>ㄒ</span><span>ㄧ</span></span><span class="tone">ˊ</span></span></span>
+      <span class="zy">一<span class="b-col"><span class="ph">ㄧ</span></span></span>
+      <span class="zy">上<span class="b-col"><span class="ph">ㄕ</span><span class="ph">ㄤ<span class="tone">ˋ</span></span></span></span>
+      <span class="zy">數<span class="b-col"><span class="ph">ㄕ</span><span class="ph">ㄨ<span class="tone">ˋ</span></span></span></span>
+      <span class="zy">學<span class="b-col"><span class="ph">ㄒ</span><span class="ph">ㄩ</span><span class="ph">ㄝ<span class="tone">ˊ</span></span></span></span>
+      <span class="zy">互<span class="b-col"><span class="ph">ㄏ</span><span class="ph">ㄨ<span class="tone">ˋ</span></span></span></span>
+      <span class="zy">動<span class="b-col"><span class="ph">ㄉ</span><span class="ph">ㄨ</span><span class="ph">ㄥ<span class="tone">ˋ</span></span></span></span>
+      <span class="zy">練<span class="b-col"><span class="ph">ㄌ</span><span class="ph">ㄧ</span><span class="ph">ㄢ<span class="tone">ˋ</span></span></span></span>
+      <span class="zy">習<span class="b-col"><span class="ph">ㄒ</span><span class="ph">ㄧ<span class="tone">ˊ</span></span></span></span>
     </h1>
 
     <div class="list">
       <a class="btn" href="1a09.html">
-        <span class="zy">九<span class="b-wrap"><span class="b-col"><span>ㄐ</span><span>ㄧ</span><span>ㄡ</span></span><span class="tone">ˇ</span></span></span>
+        <span class="btn-icon" aria-hidden="true">
+          <svg width="38" height="38" viewBox="0 0 40 40" fill="none">
+            <path d="M8 10L13 6M32 10L27 6" stroke="#1f353d" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="20" cy="22" r="13" fill="#fffdf8" stroke="#1f353d" stroke-width="3"/>
+            <path d="M20 14V22L25.5 25" stroke="#ff7a9e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="zy">九<span class="b-col"><span class="ph">ㄐ</span><span class="ph">ㄧ</span><span class="ph">ㄡ<span class="tone">ˇ</span></span></span></span>
         <span class="punc">、</span>
-        <span class="zy">幾<span class="b-wrap"><span class="b-col"><span>ㄐ</span><span>ㄧ</span></span><span class="tone">ˇ</span></span></span>
-        <span class="zy">點<span class="b-wrap"><span class="b-col"><span>ㄉ</span><span>ㄧ</span><span>ㄢ</span></span><span class="tone">ˇ</span></span></span>
-        <span class="zy">鐘<span class="b-wrap"><span class="b-col"><span>ㄓ</span><span>ㄨ</span><span>ㄥ</span></span></span></span>
+        <span class="zy">幾<span class="b-col"><span class="ph">ㄐ</span><span class="ph">ㄧ<span class="tone">ˇ</span></span></span></span>
+        <span class="zy">點<span class="b-col"><span class="ph">ㄉ</span><span class="ph">ㄧ</span><span class="ph">ㄢ<span class="tone">ˇ</span></span></span></span>
+        <span class="zy">鐘<span class="b-col"><span class="ph">ㄓ</span><span class="ph">ㄨ</span><span class="ph">ㄥ</span></span></span>
         <span class="play">▶</span>
       </a>
 
