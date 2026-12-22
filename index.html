@@ -4,101 +4,146 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>一上數學互動練習</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
+    * {
+      box-sizing: border-box;
+    }
     body {
-      font-family: "DFKai-SB", "BiauKai", "Microsoft JhengHei", sans-serif;
-      background: #f4f7fb;
+      font-family: "Kosugi Maru", "GenSenRounded TW", "Microsoft JhengHei UI", "PingFang TC", sans-serif;
+      background: #fff9ee;
       margin: 0;
-      padding: 36px 16px;
-      color: #1f2937;
+      min-height: 100vh;
+      padding: 44px 18px 56px;
+      color: #1f353d;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .board {
+      width: 100%;
+      max-width: 680px;
+      background: #fffdf8;
+      border: 4px solid #1f353d;
+      border-radius: 28px;
+      padding: 36px 24px 40px;
+      box-shadow: 0 8px 0 #1f353d;
       text-align: center;
     }
     h1 {
-      font-size: 34px;
-      font-weight: normal;
-      margin: 0 0 30px;
+      font-size: clamp(32px, 5.6vw, 48px);
+      font-weight: 700;
+      margin: 0 0 34px;
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 10px 8px;
     }
     .list {
-      max-width: 520px;
-      margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 20px;
+      align-items: center;
     }
     .btn {
+      width: 100%;
+      max-width: 520px;
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 8px;
-      background: #2563eb;
-      color: #ffffff;
+      gap: 6px;
+      background: #ffd954;
+      color: #1f353d;
       text-decoration: none;
-      font-size: 28px;
-      font-weight: normal;
-      padding: 18px 24px;
-      border-radius: 14px;
-      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+      font-size: clamp(30px, 5vw, 44px);
+      font-weight: 700;
+      padding: 20px 26px;
+      border: 4px solid #1f353d;
+      border-radius: 20px;
+      box-shadow: 0 6px 0 #1f353d;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+    }
+    .btn:hover {
+      background: #ffe277;
     }
     .btn:active {
-      transform: scale(0.98);
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #1f353d;
+    }
+    .play {
+      font-size: 0.62em;
+      margin-left: 10px;
     }
     .zy {
       display: inline-flex;
       align-items: center;
       line-height: 1;
     }
-    .b {
-      position: relative;
-      writing-mode: vertical-rl;
-      text-orientation: upright;
-      font-size: 0.34em;
+    .punc {
+      display: inline-flex;
+      align-items: flex-end;
       line-height: 1;
-      margin-left: 2px;
-      letter-spacing: 0.04em;
+      margin-right: 4px;
     }
-    .t {
+    .b-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      margin-left: 2px;
+      margin-right: 0.24em;
+    }
+    .b-col {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: "Bpmf Zihi Sans", "Microsoft JhengHei", sans-serif;
+      font-size: 0.34em;
+      font-weight: 600;
+      line-height: 0.94;
+    }
+    .b-col span {
+      display: block;
+    }
+    .tone {
       position: absolute;
-      left: 100%;
+      left: calc(100% + 1px);
       top: 50%;
       transform: translateY(-50%);
-      font-size: 0.85em;
+      font-family: "Bpmf Zihi Sans", "Microsoft JhengHei", sans-serif;
+      font-size: 0.34em;
+      font-weight: 700;
       line-height: 1;
-    }
-    .t.dot {
-      left: 50%;
-      top: auto;
-      bottom: 100%;
-      transform: translateX(-50%);
-      margin-bottom: 1px;
     }
   </style>
 </head>
 <body>
-  <h1>
-    <span class="zy">一<span class="b">ㄧ</span></span>
-    <span class="zy">上<span class="b">ㄕㄤ<span class="t">ˋ</span></span></span>
-    <span class="zy">數<span class="b">ㄕㄨ<span class="t">ˋ</span></span></span>
-    <span class="zy">學<span class="b">ㄒㄩㄝ<span class="t">ˊ</span></span></span>
-    <span class="zy">互<span class="b">ㄏㄨ<span class="t">ˋ</span></span></span>
-    <span class="zy">動<span class="b">ㄉㄨㄥ<span class="t">ˋ</span></span></span>
-    <span class="zy">練<span class="b">ㄌㄧㄢ<span class="t">ˋ</span></span></span>
-    <span class="zy">習<span class="b">ㄒㄧ<span class="t">ˊ</span></span></span>
-  </h1>
+  <main class="board">
+    <h1>
+      <span class="zy">一<span class="b-wrap"><span class="b-col"><span>ㄧ</span></span></span></span>
+      <span class="zy">上<span class="b-wrap"><span class="b-col"><span>ㄕ</span><span>ㄤ</span></span><span class="tone">ˋ</span></span></span>
+      <span class="zy">數<span class="b-wrap"><span class="b-col"><span>ㄕ</span><span>ㄨ</span></span><span class="tone">ˋ</span></span></span>
+      <span class="zy">學<span class="b-wrap"><span class="b-col"><span>ㄒ</span><span>ㄩ</span><span>ㄝ</span></span><span class="tone">ˊ</span></span></span>
+      <span class="zy">互<span class="b-wrap"><span class="b-col"><span>ㄏ</span><span>ㄨ</span></span><span class="tone">ˋ</span></span></span>
+      <span class="zy">動<span class="b-wrap"><span class="b-col"><span>ㄉ</span><span>ㄨ</span><span>ㄥ</span></span><span class="tone">ˋ</span></span></span>
+      <span class="zy">練<span class="b-wrap"><span class="b-col"><span>ㄌ</span><span>ㄧ</span><span>ㄢ</span></span><span class="tone">ˋ</span></span></span>
+      <span class="zy">習<span class="b-wrap"><span class="b-col"><span>ㄒ</span><span>ㄧ</span></span><span class="tone">ˊ</span></span></span>
+    </h1>
 
-  <div class="list">
-    <a class="btn" href="1a09.html">
-      <span class="zy">九<span class="b">ㄐㄧㄡ<span class="t">ˇ</span></span></span>
-      <span class="zy">、</span>
-      <span class="zy">幾<span class="b">ㄐㄧ<span class="t">ˇ</span></span></span>
-      <span class="zy">點<span class="b">ㄉㄧㄢ<span class="t">ˇ</span></span></span>
-      <span class="zy">鐘<span class="b">ㄓㄨㄥ</span></span>
-    </a>
+    <div class="list">
+      <a class="btn" href="1a09.html">
+        <span class="zy">九<span class="b-wrap"><span class="b-col"><span>ㄐ</span><span>ㄧ</span><span>ㄡ</span></span><span class="tone">ˇ</span></span></span>
+        <span class="punc">、</span>
+        <span class="zy">幾<span class="b-wrap"><span class="b-col"><span>ㄐ</span><span>ㄧ</span></span><span class="tone">ˇ</span></span></span>
+        <span class="zy">點<span class="b-wrap"><span class="b-col"><span>ㄉ</span><span>ㄧ</span><span>ㄢ</span></span><span class="tone">ˇ</span></span></span>
+        <span class="zy">鐘<span class="b-wrap"><span class="b-col"><span>ㄓ</span><span>ㄨ</span><span>ㄥ</span></span></span></span>
+        <span class="play">▶</span>
+      </a>
 
-    <!-- 以後新增單元時，複製上面那一段 <a class="btn" ...> 貼在這裡，改檔名和標題即可 -->
-  </div>
+      <!-- 以後新增單元時，複製上面那一段 <a class="btn" ...> 貼在這裡，改檔名和標題即可 -->
+    </div>
+  </main>
 </body>
 </html>
